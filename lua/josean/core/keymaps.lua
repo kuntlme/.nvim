@@ -21,3 +21,20 @@ keymap.set("n", "<leader>tx", "<cmd>tabclose<CR>", { desc = "Close current tab" 
 keymap.set("n", "<leader>tn", "<cmd>tabn<CR>", { desc = "Go to next tab" }) --  go to next tab
 keymap.set("n", "<leader>tp", "<cmd>tabp<CR>", { desc = "Go to previous tab" }) --  go to previous tab
 keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" }) --  move current buffer to new tab
+
+-- Yank to system clipboard
+keymap.set("n", "y", '"+y', { desc = "Yank to system clipboard" })
+keymap.set("v", "y", '"+y', { desc = "Yank to system clipboard in visual mode" })
+keymap.set("n", "Y", '"+Y', { desc = "Yank whole line to system clipboard" })
+keymap.set("n", "yy", '"+yy', { desc = "Yank current line to system clipboard" })
+
+-- Paste from system clipboard using just "p"
+keymap.set("n", "p", '"+p', { desc = "Paste from system clipboard after cursor" })
+keymap.set("n", "P", '"+P', { desc = "Paste from system clipboard before cursor" })
+keymap.set("v", "p", '"+p', { desc = "Paste from system clipboard in visual mode" })
+
+-- Go to definition in a new tab
+vim.keymap.set("n", "gtd", function()
+	vim.cmd("tab split")
+	vim.lsp.buf.definition()
+end, { desc = "Go to definition in new tab" })
